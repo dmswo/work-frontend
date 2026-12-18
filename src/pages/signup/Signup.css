@@ -1,0 +1,93 @@
+.signup-wrap {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.signup-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.signup-field label {
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.signup-field input {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.signup-field input:focus {
+  border-color: var(--accent);
+}
+
+.signup-error {
+  margin: 0;
+  font-size: 13px;
+  color: #e5484d;
+}
+
+.signup-button {
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.signup-button:hover {
+  opacity: 0.9;
+}
+
+.signup-links {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.signup-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.signup-links a:hover {
+  text-decoration: underline;
+}

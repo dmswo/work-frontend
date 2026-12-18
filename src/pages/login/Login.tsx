@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useState, type SubmitEvent } from 'react'
+import { Link } from 'react-router-dom'
 import './Login.css'
 
 function Login() {
   const [userId, setUserId] = useState('')
   const [password, setPassword] = useState('')
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     // TODO: 로그인 API 연동 (POST /user/login)
     console.log({ userId, password })
@@ -47,7 +48,7 @@ function Login() {
           <span>|</span>
           <a href="#">비밀번호 찾기</a>
           <span>|</span>
-          <a href="#">회원가입</a>
+          <Link to="/signup">회원가입</Link>
         </div>
       </form>
     </div>
