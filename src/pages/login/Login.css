@@ -51,6 +51,12 @@
   border-color: var(--accent);
 }
 
+.login-error {
+  margin: 0;
+  font-size: 13px;
+  color: #e5484d;
+}
+
 .login-button {
   margin-top: 8px;
   padding: 12px;

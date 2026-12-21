@@ -1,15 +1,45 @@
 import { useState, type SubmitEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './Login.css'
 
 function Login() {
+  const navigate = useNavigate()
   const [userId, setUserId] = useState('')
   const [password, setPassword] = useState('')
+  const [formError, setFormError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // TODO: 로그인 API 연동 (POST /user/login)
-    console.log({ userId, password })
+    setFormError('')
+    setIsSubmitting(true)
+
+    try {
+      const res = await fetch('http://localhost:8080/user/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, password }),
+      })
+
+      const result = await res.json()
+
+      if (!res.ok || result.code !== 'OK') {
+        throw new Error(result.message ?? '아이디 또는 비밀번호가 올바르지 않습니다.')
+      }
+
+      const tokenInfo = result.data
+      if (tokenInfo?.accessToken) {
+        localStorage.setItem('grantType', tokenInfo.grantType)
+        localStorage.setItem('accessToken', tokenInfo.accessToken)
+        localStorage.setItem('refreshToken', tokenInfo.refreshToken)
+      }
+
+      navigate('/main')
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : '로그인에 실패했습니다.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -39,8 +69,10 @@ function Login() {
           />
         </div>
 
-        <button type="submit" className="login-button">
-          로그인
+        {formError && <p className="login-error">{formError}</p>}
+
+        <button type="submit" className="login-button" disabled={isSubmitting}>
+          {isSubmitting ? '로그인 중...' : '로그인'}
         </button>
 
         <div className="login-links">
