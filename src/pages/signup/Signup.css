@@ -57,6 +57,20 @@
   color: #e5484d;
 }
 
+.signup-hint {
+  margin: 0;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.signup-hint.invalid {
+  color: #e5484d;
+}
+
+.signup-hint.valid {
+  color: #2f9e44;
+}
+
 .signup-button {
   margin-top: 8px;
   padding: 12px;
