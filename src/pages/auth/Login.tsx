@@ -80,7 +80,7 @@ function Login() {
           <span>|</span>
           <a href="#">비밀번호 찾기</a>
           <span>|</span>
-          <Link to="/signup">회원가입</Link>
+          <Link to="/auth/signup">회원가입</Link>
         </div>
       </form>
     </div>

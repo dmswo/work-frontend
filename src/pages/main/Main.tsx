@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './Main.css'
 
@@ -10,29 +10,74 @@ const NAV_ITEMS = [
   { label: '시청 기록', icon: '🕒' },
 ]
 
-const VIDEOS = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  title: `샘플 영상 제목 ${i + 1}`,
-  channel: `채널 ${((i % 5) + 1)}`,
-  views: `조회수 ${(i + 1) * 12}만회`,
-  uploadedAt: `${(i % 7) + 1}일 전`,
-}))
+interface PostListItem {
+  seq: number
+  title: string
+  content: string
+  viewCnt: number
+  nickname: string
+  createdUser: string
+  likeCount: number
+  liked: boolean
+  createdAt: string
+  commentCount: number
+}
+
+interface PageResponse<T> {
+  content: T[]
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+}
 
 function Main() {
   const navigate = useNavigate()
+  const [posts, setPosts] = useState<PostListItem[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   useEffect(() => {
     const token = localStorage.getItem('accessToken')
     if (!token) {
-      navigate('/')
+      navigate('/auth/login')
+      return
     }
+
+    const grantType = localStorage.getItem('grantType') ?? 'Bearer'
+
+    const fetchPosts = async () => {
+      setIsLoading(true)
+      setLoadError('')
+
+      try {
+        const res = await fetch('http://localhost:8080/post?size=12&sort=seq,DESC', {
+          headers: { Authorization: `${grantType} ${token}` },
+        })
+
+        const result = await res.json()
+
+        if (!res.ok || result.code !== 'OK') {
+          throw new Error(result.message ?? '게시글을 불러오지 못했습니다.')
+        }
+
+        const page: PageResponse<PostListItem> = result.data
+        setPosts(page.content)
+      } catch (err) {
+        setLoadError(err instanceof Error ? err.message : '게시글을 불러오지 못했습니다.')
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    fetchPosts()
   }, [navigate])
 
   const handleLogout = () => {
     localStorage.removeItem('grantType')
     localStorage.removeItem('accessToken')
     localStorage.removeItem('refreshToken')
-    navigate('/')
+    navigate('/auth/login')
   }
 
   return (
@@ -76,23 +121,31 @@ function Main() {
         </aside>
 
         <main className="main-content">
-          <div className="video-grid">
-            {VIDEOS.map((video) => (
-              <article className="video-card" key={video.id}>
-                <div className="video-thumbnail" />
-                <div className="video-info">
-                  <div className="video-channel-avatar" />
-                  <div className="video-meta">
-                    <h3 className="video-title">{video.title}</h3>
-                    <p className="video-channel">{video.channel}</p>
-                    <p className="video-stats">
-                      {video.views} · {video.uploadedAt}
-                    </p>
+          {isLoading && <p className="main-status">게시글을 불러오는 중...</p>}
+          {!isLoading && loadError && <p className="main-status main-status-error">{loadError}</p>}
+          {!isLoading && !loadError && posts.length === 0 && (
+            <p className="main-status">게시글이 없습니다.</p>
+          )}
+
+          {!isLoading && !loadError && posts.length > 0 && (
+            <div className="video-grid">
+              {posts.map((post) => (
+                <article className="video-card" key={post.seq}>
+                  <div className="video-thumbnail" />
+                  <div className="video-info">
+                    <div className="video-channel-avatar" />
+                    <div className="video-meta">
+                      <h3 className="video-title">{post.title}</h3>
+                      <p className="video-channel">{post.nickname}</p>
+                      <p className="video-stats">
+                        조회수 {post.viewCnt} · 좋아요 {post.likeCount} · {post.createdAt}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          )}
         </main>
       </div>
     </div>

@@ -152,6 +152,17 @@
   overflow-y: auto;
 }
 
+.main-status {
+  margin: 40px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.main-status-error {
+  color: #e02424;
+}
+
 .video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
