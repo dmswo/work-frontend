@@ -196,6 +196,7 @@
   height: 32px;
   border-radius: 50%;
   background: var(--border);
+  object-fit: cover;
   margin-top: 2px;
 }
 

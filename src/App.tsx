@@ -4,6 +4,7 @@ import Signup from './pages/auth/Signup'
 import Main from './pages/main/Main'
 import Upload from './pages/upload/Upload'
 import PostDetail from './pages/post/PostDetail'
+import AccountSettings from './pages/account/AccountSettings'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Route path="/main" element={<Main />} />
       <Route path="/main/upload" element={<Upload />} />
       <Route path="/main/post/:postId" element={<PostDetail />} />
+      <Route path="/main/account" element={<AccountSettings />} />
     </Routes>
   )
 }

@@ -17,6 +17,7 @@ interface PostListItem {
   thumbnailUrl: string
   viewCnt: number
   nickname: string
+  authorProfileImageUrl: string
   createdUser: string
   likeCount: number
   liked: boolean
@@ -111,6 +112,15 @@ function Main() {
           <button type="button" className="icon-button" aria-label="알림">
             🔔
           </button>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="계정 설정"
+            title="계정 설정"
+            onClick={() => navigate('/main/account')}
+          >
+            ⚙️
+          </button>
           <button type="button" className="main-avatar" aria-label="로그아웃" title="로그아웃" onClick={handleLogout}>
             U
           </button>
@@ -153,7 +163,15 @@ function Main() {
                     <div className="video-thumbnail" />
                   )}
                   <div className="video-info">
-                    <div className="video-channel-avatar" />
+                    {post.authorProfileImageUrl ? (
+                      <img
+                        className="video-channel-avatar"
+                        src={post.authorProfileImageUrl}
+                        alt={post.nickname}
+                      />
+                    ) : (
+                      <div className="video-channel-avatar" />
+                    )}
                     <div className="video-meta">
                       <h3 className="video-title">{post.title}</h3>
                       <p className="video-channel">{post.nickname}</p>
