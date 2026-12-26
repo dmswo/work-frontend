@@ -137,7 +137,16 @@ function Main() {
           {!isLoading && !loadError && posts.length > 0 && (
             <div className="video-grid">
               {posts.map((post) => (
-                <article className="video-card" key={post.seq}>
+                <article
+                  className="video-card"
+                  key={post.seq}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => navigate(`/main/post/${post.seq}`)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') navigate(`/main/post/${post.seq}`)
+                  }}
+                >
                   {post.thumbnailUrl ? (
                     <img className="video-thumbnail" src={post.thumbnailUrl} alt={post.title} />
                   ) : (
