@@ -1,0 +1,121 @@
+.upload-wrap {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.upload-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.upload-title {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upload-field label {
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.upload-field input[type='text'],
+.upload-field textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.upload-field input[type='text']:focus,
+.upload-field textarea:focus {
+  border-color: var(--accent);
+}
+
+.upload-field input[type='file'] {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.upload-thumbnail-preview {
+  margin-top: 8px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.upload-file-name {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.upload-error {
+  margin: 0;
+  font-size: 13px;
+  color: #e5484d;
+}
+
+.upload-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.upload-cancel-button,
+.upload-submit-button {
+  flex: 1 1 0;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.upload-cancel-button {
+  color: var(--text-h);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.upload-submit-button {
+  color: #fff;
+  background: var(--accent);
+  border: none;
+}
+
+.upload-cancel-button:hover,
+.upload-submit-button:hover {
+  opacity: 0.9;
+}
+
+.upload-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

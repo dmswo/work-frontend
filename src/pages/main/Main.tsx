@@ -14,6 +14,7 @@ interface PostListItem {
   seq: number
   title: string
   content: string
+  thumbnailUrl: string
   viewCnt: number
   nickname: string
   createdUser: string
@@ -98,8 +99,14 @@ function Main() {
         </div>
 
         <div className="main-header-right">
-          <button type="button" className="icon-button" aria-label="업로드">
-            📤
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="업로드"
+            title="업로드"
+            onClick={() => navigate('/main/upload')}
+          >
+            ➕
           </button>
           <button type="button" className="icon-button" aria-label="알림">
             🔔
@@ -131,7 +138,11 @@ function Main() {
             <div className="video-grid">
               {posts.map((post) => (
                 <article className="video-card" key={post.seq}>
-                  <div className="video-thumbnail" />
+                  {post.thumbnailUrl ? (
+                    <img className="video-thumbnail" src={post.thumbnailUrl} alt={post.title} />
+                  ) : (
+                    <div className="video-thumbnail" />
+                  )}
                   <div className="video-info">
                     <div className="video-channel-avatar" />
                     <div className="video-meta">
